@@ -1,4 +1,6 @@
 const mongoose = require("mongoose");
+const reviews = require("./reviews");
+const { ref } = require("joi");
 const Schema = mongoose.Schema;       
 
 const listingSchema = new mongoose.Schema({
@@ -16,7 +18,14 @@ const listingSchema = new mongoose.Schema({
 
     price: Number,
     location: String,
-    country: String
+    country: String,
+    reviews:[
+        {
+            type: Schema.Types.ObjectId,
+            ref:"Review",
+        },
+    ],
+    
 });
 const Listing = mongoose.model("Listing",listingSchema);
 module.exports = Listing;

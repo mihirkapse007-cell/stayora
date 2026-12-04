@@ -8,6 +8,7 @@ const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsysnc.js");
 const ExpressError = require("./utils/ExpressError.js");
 const {listingSchema} = require("./scema.js");
+const Review = require("./modals/reviews.js");
 
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
@@ -103,6 +104,20 @@ let {id} =req.params;
  await Listing.findByIdAndDelete(id);
  res.redirect("/listings");
 }));
+
+// riviews create route (post)
+app.post("/listings/:id/reviews",async (req,res)=>{
+let listing = await Listing.findById(req.params.id);
+ let newReview = new Review(req.body.Review);
+
+ listing.reviews.push(newReview);
+ await newReview.save();
+ await listing.save();
+
+ console.log("new review saved");
+ 
+ res.redirect(`/listings/${listing._id}`);
+});
 
 app.all("/{*splat}",(req,res,next)=>{
     next(new ExpressError(404,"PAGE NOT FOUND!"));  
