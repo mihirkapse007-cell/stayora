@@ -3,7 +3,10 @@ const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
 const reviewSchema = new Schema({
-    Comment: String,
+    comment:{ 
+        type:String,
+        require: true,
+    },
     rating : {
         type: Number,
         min:1,

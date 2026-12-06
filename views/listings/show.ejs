@@ -49,21 +49,63 @@
             </div>
             <a href="/listings" class="back-link">← Back to all listings</a>
         </div>
-        <div class="review">
-            
-            <h4>leave a review</h4>
-            <form action="/listings/<%= listing.id%>/reviews" method="post">
-                <div>
-                <div></div>
-                   <label for="rating">rating</label>
-                <input type="range" min="1" max="5" id="rating" name="Review[rating]">
-                </div>
-                <div>
-                   <label for="comment">Comments</label>
-                    <textarea name="Review[comment]" id="comment" cols="30" rows="10"></textarea>
-                </div>
-                <button>Submit</button>
-            </form>
+       
+      
+<div class="review mt-4">
+    <h2>Leave a Review</h2>
+
+    <form action="/listings/<%= listing._id %>/reviews"
+          method="POST"
+          id="reviewForm">
+
+        <div class="mb-3">
+            <label for="rating" class="form-label">Your Rating</label>
+
+            <input type="range"
+                   class="form-range"
+                   min="1"
+                   max="5"
+                   value="3"
+                   id="rating"
+                   name="Review[rating]">
+
+            <span id="ratingValue">3</span>
         </div>
+
+        <div class="mb-3">
+            <label for="comment" class="form-label">Your Comment</label>
+
+            <textarea class="form-control"
+                      name="Review[comment]"
+                      id="comment"
+                      rows="5"
+                      placeholder="Tell us about your experience..."
+                      minlength="5"
+                      maxlength="500"></textarea>
+
+            <small class="error-message" id="commentError"></small>
+        </div>
+
+        <button type="submit" class="btn btn-dark">
+            Submit Review
+        </button>
+    </form>
+</div>
+    <hr>
+    <p><b>all reviews</B></p>
+    <br>
+    
+      <% for(let review of listing.reviews){ %>
+     <div class="card"> 
+        <div class="card-body">
+        <h5 class="card-title">mihir</h5>
+        <p class="card-text"> <%= review.comment %> </p>
+        <P class="card-text"> <%= review.rating %> stars</P>
+        </div>
+        <form class="mb-3 ms-3" method="post" action="/listings/<%=listing._id %>/reviews/<%=review._id %>?_method=DELETE">
+            <button class="btn btn-sm btn-dark">delete</button>
+        </form>
+     </div>
+    <% } %>
     </div>
 </div>
