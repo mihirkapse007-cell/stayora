@@ -37,3 +37,4 @@ listingSchema.post("findOneAndDelete",async()=>{
 
 const Listing = mongoose.model("Listing",listingSchema);
 module.exports = Listing;
+//gg
