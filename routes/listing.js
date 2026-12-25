@@ -1,15 +1,12 @@
 
 const express = require("express");
 const router = express.Router();
-
 const Listing = require("../modals/listing.js");
 const Review = require("../modals/reviews.js");
-
 const wrapAsync = require("../utils/wrapAsysnc.js");
 const ExpressError = require("../utils/ExpressError.js");
 
 const { listingSchema, reviewSchema } = require("../scema.js");
-
 
 // Validation middleware
 const validateListing = (req, res, next) => {
@@ -52,6 +49,10 @@ router.get("/new", (req, res) => {
 router.get("/:id", wrapAsync(async (req, res) => {
     let { id } = req.params;
     const listing = await Listing.findById(id).populate("reviews");
+     if (!listing) {
+        req.flash("error", "Listing you requested does not exist!");
+        return res.redirect("/listings");
+    }
     res.render("listings/show.ejs", { listing });
 }));
 
@@ -60,6 +61,7 @@ router.get("/:id", wrapAsync(async (req, res) => {
 router.post("/", validateListing, wrapAsync(async (req, res) => {
     const newListing = new Listing(req.body.listing);
     await newListing.save();
+    req.flash("success", "new listing created!");
     res.redirect("/listings");
 }));
 
@@ -75,43 +77,31 @@ router.get("/:id/edit", wrapAsync(async (req, res) => {
 // Update route
 router.put("/:id", wrapAsync(async (req, res) => {
     let { id } = req.params;
-    await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    await Listing.findByIdAndUpdate(id, {...req.body.listing });
+     req.flash("success", "listing updated!");
     res.redirect(`/listings/${id}`);
 }));
 
 
 // Delete route
-router.delete("/:id", wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    await Listing.findByIdAndDelete(id);
-    res.redirect("/listings");
-}));
+router.delete("/:id", async (req, res, next) => {
+    try {
+        let { id } = req.params;
 
+        console.log("1. DELETE ROUTE HIT");
 
-// Create review route
-router.post("/:id/reviews", validateReview, wrapAsync(async (req, res) => {
-    let listing = await Listing.findById(req.params.id);
-    let newReview = new Review(req.body.Review);
+        let deletedListing = await Listing.findByIdAndDelete(id);
 
-    listing.reviews.push(newReview);
-    await newReview.save();
-    await listing.save();
+        console.log("2. DATABASE RESULT:", deletedListing);
 
-    res.redirect(`/listings/${listing._id}`);
-}));
+        req.flash("success", "Listing deleted!");
 
+        return res.redirect("/listings");
 
-// Delete review route
-router.delete("/:id/reviews/:reviewId", wrapAsync(async (req, res) => {
-    let { id, reviewId } = req.params;
-
-    await Listing.findByIdAndUpdate(id, {
-        $pull: { reviews: reviewId }
-    });
-
-    await Review.findByIdAndDelete(reviewId);
-
-    res.redirect(`/listings/${id}`);
-}));
+    } catch (err) {
+        console.log("DELETE ERROR:", err);
+        next(err);
+    }
+});
 
 module.exports = router;

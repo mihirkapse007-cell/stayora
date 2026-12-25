@@ -1,7 +1,7 @@
+
 const mongoose = require("mongoose");
-const reviews = require("./reviews");
-const { ref } = require("joi");
-const Schema = mongoose.Schema;       
+const Schema = mongoose.Schema;
+const Review = require("./reviews.js");
 
 const listingSchema = new mongoose.Schema({
     title: {
@@ -19,22 +19,24 @@ const listingSchema = new mongoose.Schema({
     price: Number,
     location: String,
     country: String,
-    reviews:[
+
+    reviews: [
         {
             type: Schema.Types.ObjectId,
-            ref:"Review",
+            ref: "Review",
         },
     ],
-    
 });
 
-listingSchema.post("findOneAndDelete",async()=>{
-    if(listing){
-        await Review.deleteMany({_id :{$in: Listing.reviews}});
+// Delete associated reviews when a listing is deleted
+listingSchema.post("findOneAndDelete", async (listing) => {
+    if (listing) {
+        await Review.deleteMany({
+            _id: { $in: listing.reviews }
+        });
     }
-    
-})
+});
 
-const Listing = mongoose.model("Listing",listingSchema);
+const Listing = mongoose.model("Listing", listingSchema);
+
 module.exports = Listing;
-//gg
