@@ -1,0 +1,61 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="login-page">
+    <div class="login-container">
+
+        <!-- Left artwork section -->
+        <div class="art-section">
+            <h3>Stayora</h3>
+
+            <div class="orb">
+                <div class="orb-core"></div>
+            </div>
+
+            <div class="art-text">
+                <h2>Find your next escape.</h2>
+                <p>Discover places. Create memories.</p>
+            </div>
+        </div>
+
+        <!-- Right login section -->
+        <div class="form-section">
+
+            <p class="small-text">Welcome back!</p>
+            <h1>Login to Stayora</h1>
+            <p class="subtitle">Enter your details to continue</p>
+
+            <form action="/login" method="POST">
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" name="username"
+                        placeholder="Enter your username" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-options">
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit">Login →</button>
+
+            </form>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="/signup">Sign up</a>
+            </p>
+
+            <p class="terms">
+                By continuing, you agree to our Terms and Privacy Policy.
+            </p>
+
+        </div>
+    </div>
+</div>

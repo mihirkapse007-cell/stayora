@@ -1,0 +1,228 @@
+/* Signup Page */
+
+.auth-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    background: #080b09;
+    border-radius: 12px;
+}
+
+.auth-page .auth-container {
+    width: 100%;
+    max-width: 950px;
+    min-height: 550px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border: 1px solid #26332c;
+    border-radius: 18px;
+    background: #0c120e;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .5);
+}
+
+/* Left panel */
+
+.auth-page .auth-left {
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 50% 45%, #28513c, transparent 55%),
+        linear-gradient(145deg, #14251b, #080d0a);
+}
+
+.auth-page .auth-logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.auth-page .auth-logo span {
+    color: #9bd3ad;
+}
+
+.auth-page .auth-visual {
+    text-align: center;
+    font-size: 130px;
+    color: #a5d5b7;
+    filter: drop-shadow(0 0 25px #75b991);
+}
+
+.auth-page .auth-description h2 {
+    color: white;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.auth-page .auth-description p {
+    color: #aab8ae;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Right panel */
+
+.auth-page .auth-right {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+}
+
+.auth-page .auth-subtitle {
+    color: #9bd3ad;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.auth-page .auth-right h1 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.auth-page .auth-intro {
+    color: #9aa69e;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Form */
+
+.auth-page .auth-field {
+    margin-bottom: 18px;
+}
+
+.auth-page .auth-field label {
+    display: block;
+    color: #c7d0ca;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.auth-page .auth-field input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #29382f;
+    border-radius: 8px;
+    outline: none;
+    background: #111a14;
+    color: white;
+    font-size: 14px;
+}
+
+.auth-page .auth-field input::placeholder {
+    color: #718077;
+}
+
+.auth-page .auth-field input:focus {
+    border-color: #9bd3ad;
+    box-shadow: 0 0 8px #9bd3ad33;
+}
+
+/* Button */
+
+.auth-page .auth-submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #eaf4ed;
+    color: #101a13;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.auth-page .auth-submit:hover {
+    background: #a8d9b6;
+    transform: translateY(-2px);
+}
+
+/* Footer text inside signup form */
+
+.auth-page .auth-login {
+    text-align: center;
+    margin-top: 25px;
+    color: #929d95;
+    font-size: 13px;
+}
+
+.auth-page .auth-login a {
+    color: #b4dfc0;
+    text-decoration: none;
+}
+
+.auth-page .auth-login a:hover {
+    text-decoration: underline;
+}
+
+.auth-page .auth-terms {
+    text-align: center;
+    color: #68756d;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .auth-page .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .auth-page .auth-left {
+        min-height: 210px;
+    }
+
+    .auth-page .auth-visual {
+        display: none;
+    }
+
+    .auth-page .auth-description {
+        margin-top: 45px;
+    }
+
+    .auth-page .auth-right {
+        padding: 40px 25px;
+    }
+}
+
+.auth-page .was-validated .form-control:invalid {
+    border-color: #dc3545;
+}
+
+.auth-page .was-validated .form-control:valid {
+    border-color: #198754;
+}
+
+
+
+/* Bootstrap validation messages */
+.auth-page .invalid-feedback {
+    font-size: 0.8rem;
+    margin-top: 5px;
+    color: #ff6b6b;
+}
+
+.auth-page .was-validated .form-control:invalid {
+    border-color: #ff6b6b;
+}
+
+.auth-page .was-validated .form-control:valid {
+    border-color: #198754;
+}
+
+.auth-page .form-control:focus {
+    box-shadow: none;
+}

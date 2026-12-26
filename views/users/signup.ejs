@@ -1,0 +1,109 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="auth-page">
+  <div class="auth-container">
+
+    <div class="auth-left">
+      <div class="auth-logo">stay<span>ora</span></div>
+
+      <div class="auth-visual">
+        <i class="fa-solid fa-earth-americas"></i>
+      </div>
+
+      <div class="auth-description">
+        <h2>Your next adventure starts here.</h2>
+        <p>Discover beautiful stays, explore new places, and make every journey memorable.</p>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <p class="auth-subtitle">Create your account</p>
+      <h1>Sign up to Stayora</h1>
+      <p class="auth-intro">Join us and start planning your next getaway.</p>
+
+      <form action="/signup" method="POST" class="needs-validation" novalidate>
+
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            name="username"
+            placeholder="Choose a username"
+            minlength="3"
+            required
+          >
+          <div class="invalid-feedback">
+            Please enter a username with at least 3 characters.
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          >
+          <div class="invalid-feedback">
+            Please enter a valid email address.
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            minlength="8"
+            required
+          >
+          <div class="invalid-feedback">
+            Password must contain at least 8 characters.
+          </div>
+        </div>
+
+        <button type="submit" class="auth-submit">
+          Create Account <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </form>
+
+      <p class="auth-login">
+        Already have an account? <a href="/login">Log in</a>
+      </p>
+
+      <p class="auth-terms">
+        By continuing, you agree to our Terms of Service and Privacy Policy.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const forms = document.querySelectorAll('.needs-validation');
+
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
+```

@@ -2,7 +2,6 @@
 const express = require("express");
 const router = express.Router();
 const Listing = require("../modals/listing.js");
-const Review = require("../modals/reviews.js");
 const wrapAsync = require("../utils/wrapAsysnc.js");
 const ExpressError = require("../utils/ExpressError.js");
 
