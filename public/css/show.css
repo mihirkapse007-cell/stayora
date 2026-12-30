@@ -101,7 +101,7 @@
         flex-direction: column;
         gap: 6px;
         padding: 15px;
-        background: #f7f7f7;
+        background: #171717;
         border-radius: 10px;
     }
 
@@ -336,4 +336,13 @@
 @media (max-width: 480px) {
     .review { padding: 15px; }
     .review button { width: 100%; }
+}
+
+.listing-owner{
+    background-color: #060606;
+    border-radius: 10px;
+    display: inline-block;
+    width: fit-content;
+     padding: 5px 10px;
+
 }

@@ -11,11 +11,15 @@
     </section>
 
     <div class="listing-content">
+         
         <section class="listing-info">
+          <h4 class="listing-owner"><%= listing.owner.username %></h4>
+
             <h1 class="listing-title"><%= listing.title %></h1>
             <div class="listing-location"><i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %></div>
             <hr class="info-divider">
 
+    
             <h3 class="section-heading">About this place</h3>
             <p class="listing-description"><%= listing.description || "No description available for this listing." %></p>
             <hr class="info-divider">
@@ -92,7 +96,7 @@
     </form>
 </div>
     <hr>
-    <p><b>all reviews</B></p>
+    <p><b>ALL REVIEW</B></p>
     <br>
     
       <% for(let review of listing.reviews){ %>
