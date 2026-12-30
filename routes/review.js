@@ -9,28 +9,16 @@ const wrapAsync = require("../utils/wrapAsysnc.js");
 const ExpressError = require("../utils/ExpressError.js");
 
 const { reviewSchema } = require("../scema.js");
-
-
-// Validation middleware
-const validateReview = (req, res, next) => {
-    let { error } = reviewSchema.validate(req.body);
-
-    if (error) {
-        let errMsg = error.details.map((el) => el.message).join(",");
-        throw new ExpressError(400, errMsg);
-    } else {
-        next();
-    }
-};
+const {validateReview, isLoggedIn,isReviewAuthor} =require("../middlewere.js")
 
 
 // Create review route
-router.post("/", validateReview, wrapAsync(async (req, res) => {
+router.post("/", validateReview,isLoggedIn, wrapAsync(async (req, res) => {
     let listing = await Listing.findById(req.params.id);
-
     let newReview = new Review(req.body.Review);
+    newReview.author = req.user._id;
+    console.log(newReview);
     listing.reviews.push(newReview);
-
     await newReview.save();
     await listing.save();
 
@@ -41,7 +29,7 @@ router.post("/", validateReview, wrapAsync(async (req, res) => {
 
 
 // Delete review route
-router.delete("/:reviewId", wrapAsync(async (req, res) => {
+router.delete("/:reviewId",isLoggedIn,isReviewAuthor, wrapAsync(async (req, res) => {
     let { id, reviewId } = req.params;
 
     await Listing.findByIdAndUpdate(id, {
